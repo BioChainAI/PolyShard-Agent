@@ -1,7 +1,7 @@
 """Locally sovereign agent; transmits authorized projections instead of its RAG corpus."""
 from dataclasses import asdict
 import struct
-from shdccp_core.tile import pack
+from shdccp_core.tile import SPEC_ID, pack
 from shdccp_core.envelope import digest_hex, sign_dev_hmac
 from .clock import stamp
 from .rag import LocalRAG
@@ -29,7 +29,7 @@ class PolyShardAgent:
         tile=pack(core=core,scale=0,stream_slot=self.seq%12,form_id=3,
                   step_index=0,gate=0,structure=0,wheel_unit=0,cycle_step=tick.cycle_step)
         data={
-            'schema_version':'1.0.0','protocol_id':'SHDCCP-EINSTEIN-1',
+            'schema_version':'1.0.0','protocol_id':SPEC_ID,
             'agent_id':self.agent_id,'seq':self.seq,
             'scene_id':scene_id,'view':view,'claim':claim,'purpose':purpose,
             'tile_hex':tile.hex(), 'frame_id':frame_id, 'point':list(point),
